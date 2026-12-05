@@ -1,0 +1,26 @@
+schedules:
+  - cron: "0 6 * * *"
+    displayName: Daily 06:00 UTC Service Principal Expiry Scan
+    branches:
+      include:
+        - main
+    always: true
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+jobs:
+  - job: ScanServicePrincipalExpiries
+    timeoutInMinutes: 10
+    steps:
+      - task: NodeTool@0
+        inputs:
+          versionSpec: "22.x"
+      - script: |
+          npm test
+          node src/scanner.mjs --sample
+        displayName: "Run Tests & Generate SP Expiry Report"
+      - publish: reports
+        artifact: sp-expiry-report
