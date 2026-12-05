@@ -1,0 +1,3 @@
+location     = "eastus"
+environment  = "prod"
+warning_days = 30

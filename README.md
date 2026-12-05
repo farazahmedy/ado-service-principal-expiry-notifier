@@ -50,9 +50,14 @@ ado-service-principal-expiry-notifier/
 ├── scripts/
 │   └── Audit-ServicePrincipalExpiry.ps1   # Az / Graph PowerShell audit companion script
 ├── pipelines/
-│   └── scheduled-sp-expiry-scan.yml       # Daily scheduled ADO audit pipeline
+│   ├── scheduled-sp-expiry-scan.yml       # Daily scheduled ADO audit pipeline
+│   └── terraform-deploy.yml               # Multi-stage Terraform Validate/Plan/Apply pipeline
 ├── infra/
-│   └── main.bicep                         # Managed Identity + Key Vault + Container App Job
+│   ├── versions.tf
+│   ├── variables.tf
+│   ├── main.tf                            # Managed Identity + Key Vault + Container App Cron Job
+│   ├── outputs.tf
+│   └── terraform.tfvars.example
 ├── tests/
 │   └── sp-expiry.test.mjs
 ├── .env.example
@@ -67,4 +72,7 @@ ado-service-principal-expiry-notifier/
 ```bash
 npm test
 node src/scanner.mjs --sample
+
+# Provision Managed Identity, Key Vault & Daily Scanner Job via Terraform
+cd infra && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform apply
 ```
